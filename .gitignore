@@ -1,0 +1,18 @@
+node_modules
+.DS_Store
+.env.local
+coverage
+.tmp
+.cache
+.nyc_output
+.vscode
+.claude
+CLAUDE.md
+AGENTS.md
+# extra ignores
+logs
+*.log
+
+__pycache__
+*.pyc
+.venv
