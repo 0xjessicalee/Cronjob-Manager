@@ -1,0 +1,7 @@
+jobs:
+  - name: hourly_cleanup
+    schedule: "0 * * * *"
+    command: "/usr/local/bin/cleanup.sh"
+  - name: morning_report
+    schedule: "5 8 * * 1-5"
+    command: "/usr/bin/python3 scripts/report.py"
