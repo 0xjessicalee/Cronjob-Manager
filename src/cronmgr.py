@@ -68,8 +68,9 @@ def cmd_next(path: str, count: int = 3) -> int:
 
 
 def main(argv: List[str]) -> int:
+    from loader import load_yaml
     if len(argv) < 2 or argv[1] in {"-h", "--help"}:
-        print("Usage: python -m src.cronmgr <lint|next> <file> [count]")
+        print("Usage: python -m src.cronmgr <lint|next|next-yaml> <file> [count]")
         return 0
     cmd = argv[1]
     if cmd == "lint":
@@ -89,3 +90,21 @@ def main(argv: List[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+
+
+    if cmd == 'next-yaml':
+        if len(argv) < 3:
+            print('missing file')
+            return 2
+        count = int(argv[3]) if len(argv) > 3 else 3
+        jobs = load_yaml(argv[2])
+        from croniter import croniter
+        from datetime import datetime
+        import json
+        now = datetime.now()
+        out = {}
+        for j in jobs:
+            it = croniter(j.schedule, now)
+            out[j.name] = [it.get_next(datetime).isoformat(sep=' ') for _ in range(count)]
+        print(json.dumps(out, indent=2))
+        return 0
