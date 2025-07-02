@@ -16,3 +16,9 @@ logs
 __pycache__
 *.pyc
 .venv
+
+# python cache
+__pycache__/
+*.pytest_cache/
+.mypy_cache/
+.idea
