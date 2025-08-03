@@ -75,12 +75,12 @@ def main(argv: List[str]) -> int:
     cmd = argv[1]
     if cmd == "lint":
         if len(argv) < 3:
-            print("missing file")
+            print("error: missing file")
             return 2
         return cmd_lint(argv[2])
     if cmd == "next":
         if len(argv) < 3:
-            print("missing file")
+            print("error: missing file")
             return 2
         count = int(argv[3]) if len(argv) > 3 else 3
         return cmd_next(argv[2], count)
@@ -94,7 +94,7 @@ if __name__ == "__main__":
 
     if cmd == 'next-yaml':
         if len(argv) < 3:
-            print('missing file')
+            print('error: missing file')
             return 2
         count = int(argv[3]) if len(argv) > 3 else 3
         jobs = load_yaml(argv[2])
